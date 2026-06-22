@@ -1,6 +1,6 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from typing import Callable, List
+from typing import List
 
 # Simulated user database
 USERS_DB = {
