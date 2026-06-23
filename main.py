@@ -1,9 +1,14 @@
 from fastapi import FastAPI
-from app.routes.issues import router as issues_router
-from app.middleware.timer import timing_middleware
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.middleware.timer import timing_middleware
+from app.routes.issues import router as issues_router
+
+# FastAPI 应用实例。`fastapi dev main.py` 会从这里找到 `app` 并启动服务。
 app = FastAPI()
 
+# CORS 中间件用于允许浏览器端跨域调用 API。
+# 当前配置完全放开，适合本地开发；生产环境通常需要收窄 allow_origins。
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -12,11 +17,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+# 注册 issues 路由。该 router 自带 `/api/v1/issues` 前缀和基础鉴权依赖。
 app.include_router(issues_router)
+
+# 注册请求耗时统计中间件。每个 HTTP 响应都会带上 `X-Process-Time` 响应头。
 app.middleware("http")(timing_middleware)
 
 
+# 下面是早期练习用的内存版 items API 示例，当前没有启用。
 # items = [
 #     {"id": 1, "name": "Foo"},
 #     {"id": 2, "name": "Bar"},
